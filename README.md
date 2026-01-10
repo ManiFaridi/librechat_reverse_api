@@ -1,5 +1,15 @@
 # librechat_reverse_api
 
+
+authentication:
+curl --path-as-is -i -s -k -X $'POST' \
+    -H $'Host: localhost:3080' -H $'Content-Length: 0' -H $'sec-ch-ua-platform: \"Linux\"' -H $'Accept-Language: en-US,en;q=0.9' -H $'Accept: application/json, text/plain, */*' -H $'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' -H $'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' -H $'sec-ch-ua-mobile: ?0' -H $'Origin: http://localhost:3080' -H $'Sec-Fetch-Site: same-origin' -H $'Sec-Fetch-Mode: cors' -H $'Sec-Fetch-Dest: empty' -H $'Referer: http://localhost:3080/' -H $'Accept-Encoding: gzip, deflate, br' -H $'Connection: keep-alive' \
+    -b $'token_provider=librechat; refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NjEzZGIzNTliOTdiN2FjNjA0MmQwMiIsInNlc3Npb25JZCI6IjY5NjE1OWU2YTY1Y2Y2YWFkNjA3ZmRhMCIsImlhdCI6MTc2Nzk4ODI5OCwiZXhwIjoxNzY4NTkyNDg1fQ.ZZq9Uh-Emd8p9dWwjkUajrlPWtOpXIYolXHfgAx9gQk' \
+    $'http://localhost:3080/api/auth/refresh'
+
+
+
+
 prompt api:
 url: `/api/agents/chat/openAI/`
 req_body:
