@@ -1,6 +1,16 @@
 # librechat_reverse_api
 
 
+### Chat Abort (useful for new Neva request preemption)
+```bash
+curl --path-as-is -i -s -k -X $'POST' \
+    -H $'Host: localhost:3080' -H $'Content-Length: 57' -H $'sec-ch-ua-platform: \"Linux\"' -H $'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NjEzZGIzNTliOTdiN2FjNjA0MmQwMiIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlAbWFuaS5tYW5pIiwiaWF0IjoxNzY4MTE1NTM4LCJleHAiOjE3NjgxMTY0Mzh9.KIdPCv0KADvkjf91DOYA_zeTSq74As7DE-3h1wfGXUg' -H $'Accept-Language: en-US,en;q=0.9' -H $'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' -H $'sec-ch-ua-mobile: ?0' -H $'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' -H $'Accept: application/json, text/plain, */*' -H $'Content-Type: application/json' -H $'Origin: http://localhost:3080' -H $'Sec-Fetch-Site: same-origin' -H $'Sec-Fetch-Mode: cors' -H $'Sec-Fetch-Dest: empty' -H $'Referer: http://localhost:3080/c/new?endpoint=openAI&model=gpt-5.1' -H $'Accept-Encoding: gzip, deflate, br' -H $'Connection: keep-alive' \
+    -b $'token_provider=librechat; refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NjEzZGIzNTliOTdiN2FjNjA0MmQwMiIsInNlc3Npb25JZCI6IjY5NjFmYjI5NDQzNTExMTU0ZGJlZGYyYyIsImlhdCI6MTc2ODExNTUzOCwiZXhwIjoxNzY4NjMzNzY4fQ.PDrlGqLf3etUIRtgCTvaQL4Ul_ZWTNDjjFx-ZAH1Dm8' \
+    --data-binary $'{\"conversationId\":\"6510a457-9cdb-4d60-adac-5effc8a8b127\"}' \
+    $'http://localhost:3080/api/agents/chat/abort'
+```
+
+
 ### authentication:
 ```bash
 curl --path-as-is -i -s -k -X $'POST' \
