@@ -1,0 +1,209 @@
+Base URL
+
+http://157.90.81.209:3080
+
+
+Conventions:
+
+JWT_TOKEN_HERE → valid JWT access token
+
+ADMIN_JWT_TOKEN_HERE → admin token (for admin-only endpoints)
+
+Endpoints explicitly noted as public do not require auth
+
+1️⃣ Public System Configuration
+Category
+
+System / Config
+
+Endpoint
+
+GET /api/config (public)
+
+curl command
+curl -X GET http://157.90.81.209:3080/api/config
+
+Explanation
+
+Returns non-sensitive public configuration used by the frontend on startup, such as enabled features, registration settings, available auth providers, max upload size, etc.
+Does not require authentication.
+
+Category
+
+System / Providers
+
+Endpoint
+
+GET /api/endpoints
+
+curl command
+curl -X GET http://157.90.81.209:3080/api/endpoints
+
+Explanation
+
+Lists which AI endpoints/providers are enabled on the server (e.g. OpenAI, Anthropic, Google, Custom, Agents).
+Used by the UI to determine available model options.
+
+Category
+
+System / Models
+
+Endpoint
+
+GET /api/models
+
+curl command
+curl -X GET http://157.90.81.209:3080/api/models
+
+Explanation
+
+Returns available AI models per provider, often grouped by endpoint (OpenAI, Anthropic, etc.), including defaults and limits.
+Used to populate model selectors in the UI.
+
+2️⃣ Admin Configuration (Advanced)
+Category
+
+System / Admin
+
+Endpoint
+
+POST /api/endpoints/config/override (admin-only)
+
+curl command
+curl -X POST http://157.90.81.209:3080/api/endpoints/config/override \
+  -H "Authorization: Bearer ADMIN_JWT_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "endpoint": "custom",
+    "config": {
+      "baseUrl": "https://custom-ai.example.com",
+      "apiKey": "REDACTED"
+    }
+  }'
+
+Explanation
+
+Allows an admin to override certain AI endpoint configurations at runtime (if enabled).
+Not available in all deployments.
+
+3️⃣ Utilities & Search
+Category
+
+System / Utilities
+
+Endpoint
+
+GET /api/tokenizer
+
+curl command
+curl -X GET "http://157.90.81.209:3080/api/tokenizer?model=gpt-4&message=Hello%20world"
+
+Explanation
+
+Returns token count for a given message and model.
+Useful for estimating prompt size and token usage.
+
+Category
+
+System / Search
+
+Endpoint
+
+GET /api/search
+
+curl command
+curl -X GET "http://157.90.81.209:3080/api/search?q=authentication&pageNumber=1" \
+  -H "Authorization: Bearer JWT_TOKEN_HERE"
+
+Explanation
+
+Searches the user’s conversations/messages for a query string.
+Returns message or conversation snippets containing the search term.
+If search is disabled, may return empty results or 501.
+
+4️⃣ Usage & Plugins
+Category
+
+System / Usage
+
+Endpoint
+
+GET /api/balance
+
+curl command
+curl -X GET http://157.90.81.209:3080/api/balance \
+  -H "Authorization: Bearer JWT_TOKEN_HERE"
+
+Explanation
+
+Returns usage balance or quotas (e.g. remaining tokens/credits).
+If the feature is disabled, may return a “disabled” response.
+
+Category
+
+System / Plugins
+
+Endpoint
+
+GET /api/plugins
+
+curl command
+curl -X GET http://157.90.81.209:3080/api/plugins \
+  -H "Authorization: Bearer JWT_TOKEN_HERE"
+
+Explanation
+
+Lists installed and enabled plugins (ChatGPT-style plugins or OpenAI Functions).
+Plugins are managed via deployment/config, not API creation.
+
+5️⃣ Monitoring & Health
+Category
+
+System / Metrics
+
+Endpoint
+
+GET /api/metrics (if enabled)
+
+curl command
+curl -X GET http://157.90.81.209:3080/api/metrics \
+  -H "Authorization: Bearer ADMIN_JWT_TOKEN_HERE"
+
+Explanation
+
+Returns server metrics such as user counts, conversations, or token usage.
+Availability depends on deployment configuration.
+
+Category
+
+System / Health
+
+Endpoint
+
+GET /health (public)
+
+curl command
+curl -X GET http://157.90.81.209:3080/health
+
+Explanation
+
+Simple health check endpoint used by load balancers or uptime monitors.
+Returns a basic status like { "status": "healthy" }.
+
+6️⃣ Common Notes & Errors
+
+Public endpoints: /api/config, /api/endpoints, /health
+
+Admin-only: /api/endpoints/config/override, /api/metrics
+
+401 Unauthorized
+
+Missing or invalid JWT
+
+403 Forbidden
+
+Non-admin calling admin endpoint
+
+501 Not Implemented
+
+Search or metrics disabled in deployment
