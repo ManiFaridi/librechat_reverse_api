@@ -3,6 +3,19 @@
 curl 'http://157.90.81.209:3080/api/agents/chat/openAI'   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDQ2NzYsImV4cCI6MTc2ODY0NTU3Nn0.fOljsSlf5751CUo3hAU8z80lz2skT5h6DZ_3SJ9mxtg'   -H 'Referer: http://157.90.81.209:3080/c/new'   -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'   -H 'Accept: application/json, text/plain, */*'   -H 'DNT: 1'   -H 'Content-Type: application/json'   --data-raw '{"text":"hello","sender":"User","clientTimestamp":"2026-01-17T11:11:26","isCreatedByUser":true,"parentMessageId":"00000000-0000-0000-0000-000000000000","messageId":"cf578a27-4f78-4b90-9a4f-6be821e0215d","error":false,"endpoint":"openAI","model":"gpt-5.2","spec":"gpt-5.2-default","key":"never","isTemporary":false,"isRegenerate":false,"isContinued":false,"ephemeralAgent":{"mcp":[],"web_search":false,"file_search":false,"execute_code":false,"artifacts":false}}'   --insecure
 ```
 
+# generate a title for the convo
+```bash
+curl 'http://157.90.81.209:3080/api/convos/gen_title/e0305834-ee0e-4345-9ab4-73d502dc9a97' \
+  -H 'Accept: application/json, text/plain, */*' \
+  -H 'Accept-Language: en-US,en;q=0.9,de-DE;q=0.8,de;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDU3ODAsImV4cCI6MTc2ODY0NjY4MH0.8D8gx5iBXFHXoGOXed3b8ZuCERskZVsHfzaE45o4xOs' \
+  -H 'Connection: keep-alive' \
+  -H 'DNT: 1' \
+  -H 'Referer: http://157.90.81.209:3080/c/e0305834-ee0e-4345-9ab4-73d502dc9a97' \
+  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  --insecure
+```
+
 # reading the convo
 ```bash
 curl 'http://157.90.81.209:3080/api/messages/7bed9d34-7601-4ec2-a0ad-ce785dd6200a' \
