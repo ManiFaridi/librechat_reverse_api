@@ -44,3 +44,19 @@ curl 'http://157.90.81.209:3080/api/agents/chat/stream/7bed9d34-7601-4ec2-a0ad-c
   -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
   --insecure
 ```
+
+# stopping request (halt)
+```bash
+curl 'http://157.90.81.209:3080/api/agents/chat/abort' \
+  -H 'Accept: application/json, text/plain, */*' \
+  -H 'Accept-Language: en-US,en;q=0.9,de-DE;q=0.8,de;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDQ3MzcsImV4cCI6MTc2ODY0NTYzN30.E_Lgtsf4295wxOqyJNsavna-AFx35EsfgpNk4X-U-08' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'DNT: 1' \
+  -H 'Origin: http://157.90.81.209:3080' \
+  -H 'Referer: http://157.90.81.209:3080/c/7bed9d34-7601-4ec2-a0ad-ce785dd6200a' \
+  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  --data-raw '{"conversationId":"7bed9d34-7601-4ec2-a0ad-ce785dd6200a"}' \
+  --insecure
+```
