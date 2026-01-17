@@ -60,3 +60,33 @@ curl 'http://157.90.81.209:3080/api/agents/chat/abort' \
   --data-raw '{"conversationId":"7bed9d34-7601-4ec2-a0ad-ce785dd6200a"}' \
   --insecure
 ```
+
+# mcp reinitialize
+```bash
+curl 'http://157.90.81.209:3080/api/mcp/neva-mcp/reinitialize' \
+  -X 'POST' \
+  -H 'Accept: application/json, text/plain, */*' \
+  -H 'Accept-Language: en-US,en;q=0.9,de-DE;q=0.8,de;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDU3ODAsImV4cCI6MTc2ODY0NjY4MH0.8D8gx5iBXFHXoGOXed3b8ZuCERskZVsHfzaE45o4xOs' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Length: 0' \
+  -H 'DNT: 1' \
+  -H 'Origin: http://157.90.81.209:3080' \
+  -H 'Referer: http://157.90.81.209:3080/c/new' \
+  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  --insecure
+```
+
+# mcp servers + tools list
+```bash
+curl 'http://157.90.81.209:3080/api/mcp/tools' \
+  -H 'Accept: application/json, text/plain, */*' \
+  -H 'Accept-Language: en-US,en;q=0.9,de-DE;q=0.8,de;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDU3ODAsImV4cCI6MTc2ODY0NjY4MH0.8D8gx5iBXFHXoGOXed3b8ZuCERskZVsHfzaE45o4xOs' \
+  -H 'Connection: keep-alive' \
+  -H 'DNT: 1' \
+  -H 'If-None-Match: W/"78a9-/y5om+6hlwtUT8kn6CgoiYXq8B8"' \
+  -H 'Referer: http://157.90.81.209:3080/c/new' \
+  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  --insecure
+```
