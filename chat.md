@@ -14,6 +14,20 @@ curl 'http://157.90.81.209:3080/api/auth/login' \
   --insecure
 ```
 
+# get active jobs
+```bash
+curl 'http://157.90.81.209:3080/api/agents/chat/active' \
+  -H 'Accept: application/json, text/plain, */*' \
+  -H 'Accept-Language: en-US,en;q=0.9,de-DE;q=0.8,de;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDY1ODMsImV4cCI6MTc2ODY0NzQ4M30.TfYfwzrEl0wZUK-kW6J1t7Sxa6GqEnamPeq9O0bHwKg' \
+  -H 'Connection: keep-alive' \
+  -H 'DNT: 1' \
+  -H 'If-None-Match: W/"13-aCBUftppJUMG5GA7lAVj14M3EMw"' \
+  -H 'Referer: http://157.90.81.209:3080/c/new' \
+  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  --insecure
+```
+
 # sending new message (new convo)
 ```bash
 curl 'http://157.90.81.209:3080/api/agents/chat/openAI'   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc5YWEwYzUwNDAyNGM0ZjBiZjc4NCIsInVzZXJuYW1lIjoibWFuaSIsInByb3ZpZGVyIjoibG9jYWwiLCJlbWFpbCI6Im1hbmlmYXJpZGkwM0BnbWFpbC5jb20iLCJpYXQiOjE3Njg2NDQ2NzYsImV4cCI6MTc2ODY0NTU3Nn0.fOljsSlf5751CUo3hAU8z80lz2skT5h6DZ_3SJ9mxtg'   -H 'Referer: http://157.90.81.209:3080/c/new'   -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'   -H 'Accept: application/json, text/plain, */*'   -H 'DNT: 1'   -H 'Content-Type: application/json'   --data-raw '{"text":"hello","sender":"User","clientTimestamp":"2026-01-17T11:11:26","isCreatedByUser":true,"parentMessageId":"00000000-0000-0000-0000-000000000000","messageId":"cf578a27-4f78-4b90-9a4f-6be821e0215d","error":false,"endpoint":"openAI","model":"gpt-5.2","spec":"gpt-5.2-default","key":"never","isTemporary":false,"isRegenerate":false,"isContinued":false,"ephemeralAgent":{"mcp":[],"web_search":false,"file_search":false,"execute_code":false,"artifacts":false}}'   --insecure
